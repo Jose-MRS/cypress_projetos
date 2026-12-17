@@ -2,7 +2,7 @@ describe('Login', () => {
 
   beforeEach(() => {
     cy.visit('https://wipe.dockingideas.me/login');
-    cy.fixture('example').as('dadosLogin');
+    cy.fixture('dados_sensiveis').as('dadosLogin');
   })
 
   it('permite entrar com credenciais válidas', () => {
@@ -26,11 +26,14 @@ describe('Login', () => {
   it('recusa usuário e senha incorretos', () => {
     cy.get('@dadosLogin').then((dados) => {
       cy.login(dados.usuarioESenhaIncorretos);
-      cy.wait(2000);
-      cy.url().should('include', '/login');
-      cy.get('[name="email"]').should('be.visible');
-      cy.get('[name="senha"]').should('be.visible');
     })
+    cy.wait(2000);
+    cy.url().should('include', '/login');
+    cy.get('[name="email"]').should('be.visible');
+    cy.get('[name="senha"]').should('be.visible');
+
+
+
   })
 
   it('realiza o logout da sessão, após realizar o login', ()=>{
